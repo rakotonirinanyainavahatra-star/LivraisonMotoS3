@@ -89,4 +89,43 @@ $pdo->exec('CREATE TABLE salaire (
 //     ['Randria', 'Tiana', 'tiana@example.mg', 'Promo 5'],
 //     ['Razafy', 'Hery', 'hery@example.mg', 'Promo 6'],
 // ] as $row) { $st->execute($row); }
+
+$st = $pdo->prepare('INSERT INTO livreur (nom) VALUES (?)');
+foreach (['Rakoto Andry', 'Rabe Mialy', 'Randria Tiana', 'Razafy Hery'] as $nom) {
+    $st->execute([$nom]);
+}
+
+$st = $pdo->prepare('INSERT INTO moto (immatriculation, versement_minimum) VALUES (?,?)');
+foreach ([
+    ['1234 TAA', 40000],
+    ['5678 TBB', 45000],
+    ['9012 TCC', 35000],
+] as $row) { $st->execute($row); 
+}
+
+$st = $pdo->prepare('INSERT INTO depot (nom) VALUES (?)');
+foreach (['Dépôt Ankorondrano', 'Dépôt Analakely'] as $nom) {
+    $st->execute([$nom]);
+}
+
+$st = $pdo->prepare('INSERT INTO zone (nom) VALUES (?)');
+foreach (['Analakely', 'Ivandry', 'Ambohijatovo', 'Itaosy', 'Ankadifotsy'] as $nom) {
+    $st->execute([$nom]);
+}
+
+$st = $pdo->prepare('INSERT INTO trajet (depot_id, zone_id, distance_km) VALUES (?,?,?)');
+foreach ([
+    [1, 1, 6.5],   // Ankorondrano -> Analakely
+    [1, 2, 4.0],   // Ankorondrano -> Ivandry
+    [1, 3, 8.0],   // Ankorondrano -> Ambohijatovo
+    [1, 4, 14.0],  // Ankorondrano -> Itaosy
+    [2, 1, 1.5],   // Analakely -> Analakely
+    [2, 2, 7.0],   // Analakely -> Ivandry
+    [2, 4, 12.0],  // Analakely -> Itaosy
+    [2, 5, 3.5],   // Analakely -> Ankadifotsy
+] as $row) { $st->execute($row); }
+
+$st = $pdo->prepare('INSERT INTO salaire (date_effet, taux_normal, taux_reduit) VALUES (?,?,?)');
+$st->execute(['2026-01-01', 0.25, 0.08]);
+
 echo "Base créée : database/app.sqlite\n";
