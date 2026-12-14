@@ -1,5 +1,4 @@
 <?php ob_start(); ?>
-<?php $edition = isset($etudiant); ?>
 
 <h1>Formulaire d'ajout tourner</h1>
 
@@ -7,19 +6,19 @@
   <p style="color: red;"><?= $error ?></p>
 <?php endif; ?>
 
-<form method="post" action="">
+<form method="post" action="/">
 
   <p>
-    <label>Debut de la tourner: <br>
+    <label>Début de la tournée : <br>
       <input type="date" name="debut" required>
-      <input type="time" name="temp" required>
+      <input type="time" name="heure_debut" required>
     </label>
   </p>
 
   <p>
-    <label>Fin de la tourner: <br>
+    <label>Fin de la tournée : <br>
       <input type="date" name="fin" required>
-      <input type="time" name="temp" required>
+      <input type="time" name="heure_fin" required>
     </label>
   </p>
 
