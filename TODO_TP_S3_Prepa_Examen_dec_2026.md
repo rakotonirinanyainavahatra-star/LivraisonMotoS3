@@ -13,17 +13,17 @@
 
 ## Identification du groupe
 
-| Champ                             | Valeur                         |
-| --------------------------------- | ------------------------------ |
-| Étudiant 1 : nom, prénom          |                                |
-| Étudiant 1 : numéro étudiant      |                                |
-| Étudiant 1 : user Git             |                                |
-| Étudiant 2 : nom, prénom          | RANDRIANARIVELO Manda Narovana |
-| Étudiant 2 : numéro étudiant      | ETU004713                      |
-| Étudiant 2 : user Git             | mandaarivelo3-design           |
-| SGBD choisi (MySQL ou PostgreSQL) |                                |
-| Lien du dépôt Git                 |                                |
-| Date de dernière mise à jour      |                                |
+| Champ                             | Valeur                                                                |
+| --------------------------------- | --------------------------------------------------------------------- |
+| Étudiant 1 : nom, prénom          | Rakotonirina Vahatra Ny Aina                                          |
+| Étudiant 1 : numéro étudiant      | ETU004833                                                             |
+| Étudiant 1 : user Git             | rakotonirinanyainavahatra-star                                        |
+| Étudiant 2 : nom, prénom          | RANDRIANARIVELO Manda Narovana                                        |
+| Étudiant 2 : numéro étudiant      | ETU004713                                                             |
+| Étudiant 2 : user Git             | mandaarivelo3-design                                                  |
+| SGBD choisi (MySQL ou PostgreSQL) | MySQL                                                                 |
+| Lien du dépôt Git                 | https://github.com/rakotonirinanyainavahatra-star/LivraisonMotoS3.git |
+| Date de dernière mise à jour      | 14 Decembre 2026                                                      |
 
 ## Avancement global
 
@@ -43,40 +43,40 @@
 
 ## 0. Préparation
 
-| ✔    | Tâche                                                                      | Qui   | Statut  | Remarque |
-| ---- | -------------------------------------------------------------------------- | ----- | ------- | -------- |
-| [ ]  | Dépôt Git créé et partagé avec l'enseignant                                |       | À faire |          |
-| [ ]  | Projet Flight MVC installé (`composer install`) et page d'accueil affichée |       | À faire |          |
-| [ ]  | Structure MVC en place (`controllers`, `models`, `views`, `config`)        |       | À faire |          |
-| [ x] | Connexion à la base configurée et testée                                   | Manda | fait    |          |
-| [ ]  | Répartition des tâches entre les deux membres du binôme                    |       | À faire |          |
-| [ ]  | Lecture complète du sujet et liste des questions au besoin                 |       | À faire |          |
+| ✔    | Tâche                                                                      | Qui           | Statut | Remarque |
+| ---- | -------------------------------------------------------------------------- | ------------- | ------ | -------- |
+| [ X] | Dépôt Git créé et partagé avec l'enseignant                                | Vahatra       | fait   |          |
+| [ X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | Vahatra       | fait   |          |
+| [x]  | Structure MVC en place (`controllers`, `models`, `views`, `config`)        | Vahatra       | Fait   |          |
+| [ x] | Connexion à la base configurée et testée                                   | Manda         | fait   |          |
+| [x]  | Répartition des tâches entre les deux membres du binôme                    | Vahatra       | Fait   |          |
+| [x]  | Lecture complète du sujet et liste des questions au besoin                 | Vahatra,Manda | Fait   |          |
 
 ## 1. Conception de la base de données
 
-| ✔    | Tâche                                                                                              | Qui   | Statut  | Remarque |
-| ---- | -------------------------------------------------------------------------------------------------- | ----- | ------- | -------- |
-| [ ]  | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |       | À faire |          |
-| [ X] | Modèle conceptuel de données (MCD) dessiné                                                         | Manda | Fait    |          |
-| [ X] | Modèle logique de données (MLD) rédigé                                                             | Manda | Fait    |          |
-| [ ]  | Tables de référence : motos, livreurs, dépôts, zones de livraison                                  |       | À faire |          |
-| [X ] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             | Manda | Fait    |          |
-| [ ]  | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone                    |       | À faire |          |
-| [X ] | Table des pannes de moto (date de début, date de fin)                                              | Manda | Fait    |          |
-| [ ]  | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés)          |       | À faire |          |
+| ✔    | Tâche                                                                                              | Qui     | Statut | Remarque |
+| ---- | -------------------------------------------------------------------------------------------------- | ------- | ------ | -------- |
+| [x]  | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | Vahatra | Fait   |          |
+| [ X] | Modèle conceptuel de données (MCD) dessiné                                                         | Manda   | Fait   |          |
+| [ X] | Modèle logique de données (MLD) rédigé                                                             | Manda   | Fait   |          |
+| [x]  | Tables de référence : motos, livreurs, dépôts, zones de livraison                                  | Vahatra | Fait   |          |
+| [X ] | Distance en km définie par couple (dépôt de départ, zone de livraison)                             | Manda   | Fait   |          |
+| [x]  | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone                    | Vahatra | Fait   |          |
+| [X ] | Table des pannes de moto (date de début, date de fin)                                              | Manda   | Fait   |          |
+| [x]  | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés)          | Vahatra | fait   |          |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
 ## 2. Jeu de données de test
 
-| ✔   | Tâche                                                                         | Qui | Statut  | Remarque |
-| --- | ----------------------------------------------------------------------------- | --- | ------- | -------- |
-| [ ] | Script `insert_data.sql` créé                                                 |     | À faire |          |
-| [ ] | Au moins 4 motos et 4 livreurs                                                |     | À faire |          |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances         |     | À faire |          |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      |     | À faire |          |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |     | À faire |          |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois                             |     | À faire |          |
+| ✔    | Tâche                                                                         | Qui     | Statut | Remarque |
+| ---- | ----------------------------------------------------------------------------- | ------- | ------ | -------- |
+| [ x] | Script `insert_data.sql` créé                                                 | Manda   | fait   |          |
+| [ x] | Au moins 4 motos et 4 livreurs                                                | vahatra | Fait   |          |
+| [x ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances         | Manda   | Fait   |          |
+| [x]  | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour      | Manda   | Fait   |          |
+| [x]  | Cas particuliers présents : un livreur sur deux motos à deux jours différents | Vahatra | Fait   |          |
+| [x]  | Pannes insérées, dont une qui chevauche deux mois                             | Manda   | Fait   |          |
 
 ## 3. Saisie des tournées
 
