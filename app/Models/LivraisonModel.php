@@ -92,6 +92,8 @@ class LivraisonModel
                       AND COALESCE(p.date_fin, NOW()) > mo.debut_mois
                 GROUP BY mo.debut_mois, m.id, m.immatriculation
                 ORDER BY mo.debut_mois, m.id";
+
+        return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // public function findAll(): array

@@ -58,12 +58,17 @@
 
 <h1>Taux de panne par mois et par moto</h1>
 
-<table>
+<table border="1">
   <tr>
     <th>Mois</th>
     <th>Immatriculation</th>
-    <th>Tauxh>
+    <th>Taux </th>
   </tr>
-  <!-- <?php foreach ($taux as $t) {?>
-  <?php }?> -->
+  <?php foreach ($taux as $t) {?>
+    <tr>
+    <td><?= htmlspecialchars($t['mois']) ?></td>
+    <td><?= htmlspecialchars($t['immatriculation']) ?></td>
+    <td><?= htmlspecialchars($t['taux_panne_pct']) ?> %</td>
+    </tr>
+  <?php }?>
 </table>

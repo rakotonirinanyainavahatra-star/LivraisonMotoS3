@@ -44,7 +44,6 @@ class LivraisonController
             'livreurs' => $model->findAllLivreur(),
             'zones'    => $model->findAllZone(),
             'depots'   => $model->findAllDepot(),
-            'taux'     => $model->tauxPanne()
         ]);
     }
 
@@ -53,6 +52,7 @@ class LivraisonController
     
         Flight::render('formPanne', [
             'motos'    => $model->findAllMoto(),
+            'taux'  => $model->tauxPanne(),
         ]);
     }
 
