@@ -6,8 +6,7 @@
   <p style="color: red;"><?= htmlspecialchars($error) ?></p>
 <?php endif; ?>
 
-<<<<<<< Updated upstream
-<form method="post" action="/">
+<form method="post" action="">
 
   <p>
     <label>Début de la tournée : <br>
@@ -24,22 +23,6 @@
   </p>
 
   <p>
-    <label>Montant de la recette: <br>
-      <input type="number" name="recette" required>
-=======
-<form method="post" action="">
-  <p>
-    <label>Livreur : <br>
-      <select name="livreur_id" required>
-        <option value="">-- choisir --</option>
-        <?php foreach ($livreurs as $l): ?>
-          <option value="<?= (int) $l['id'] ?>"><?= htmlspecialchars($l['nom']) ?></option>
-        <?php endforeach; ?>
-      </select>
->>>>>>> Stashed changes
-    </label>
-  </p>
-  <p>
     <label>Moto : <br>
       <select name="moto_id" required>
         <option value="">-- choisir --</option>
@@ -49,28 +32,52 @@
       </select>
     </label>
   </p>
+
   <p>
-    <label>Début de la tournée : <br>
-      <input type="date" name="debut_date" required>
-      <input type="time" name="debut_heure" required>
+    <label>Livreur : <br>
+      <select name="livreur_id" required>
+        <option value="">-- choisir --</option>
+        <?php foreach ($livreurs as $l): ?>
+          <option value="<?= (int) $l['id'] ?>"><?= htmlspecialchars($l['nom']) ?></option>
+        <?php endforeach; ?>
+      </select>
     </label>
   </p>
+
   <p>
-    <label>Fin de la tournée : <br>
-      <input type="date" name="fin_date" required>
-      <input type="time" name="fin_heure" required>
+    <label>Zone : <br>
+      <select name="zone_id" required>
+        <option value="">-- choisir --</option>
+        <?php foreach ($zones as $z): ?>
+          <option value="<?= (int) $z['id'] ?>"><?= htmlspecialchars($z['nom']) ?></option>
+        <?php endforeach; ?>
+      </select>
     </label>
   </p>
+
+  <p>
+    <label>Dépôt : <br>
+      <select name="depot_id" required>
+        <option value="">-- choisir --</option>
+        <?php foreach ($depots as $d): ?>
+          <option value="<?= (int) $d['id'] ?>"><?= htmlspecialchars($d['nom']) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+  </p>
+
   <p>
     <label>Montant de la recette (frais de livraison encaissés) : <br>
       <input type="number" name="recette" min="0" step="any" required>
     </label>
   </p>
+
   <p>
     <label>Montant du carburant : <br>
       <input type="number" name="carburant" min="0" step="any" required>
     </label>
   </p>
+
   <button type="submit">Enregistrer</button>
 </form>
 

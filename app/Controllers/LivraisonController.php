@@ -36,8 +36,15 @@ class LivraisonController
     //     Flight::render('form', ['etudiant' => $etudiant]);
     // }
 
-    public function form(){
-        Flight::render('form');
+    public function form() {
+        $model = new LivraisonModel(Flight::db());
+    
+        Flight::render('form', [
+            'motos'    => $model->findAllMoto(),
+            'livreurs' => $model->findAllLivreur(),
+            'zones'    => $model->findAllZone(),
+            'depots'   => $model->findAllDepot(),
+        ]);
     }
 
     public function showMotos() {

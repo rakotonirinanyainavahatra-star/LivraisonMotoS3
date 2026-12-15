@@ -14,6 +14,20 @@ class LivraisonModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function findAllDepot(): array{
+        $stmt = $this->db->query('SELECT * FROM depot ORDER BY id');
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findAllLivreur(): array{
+        $stmt = $this->db->query('SELECT * FROM livreur ORDER BY id');
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findAllZone(): array{
+        $stmt = $this->db->query('SELECT * FROM zone ORDER BY id');
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
     // public function findAll(): array
     // {
     //     return $this->db->query('SELECT * FROM etudiant ORDER BY nom')->fetchAll();
