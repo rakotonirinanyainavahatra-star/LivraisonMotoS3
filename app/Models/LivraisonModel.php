@@ -28,6 +28,74 @@ class LivraisonModel
         $stmt = $this->db->query('SELECT * FROM zone ORDER BY id');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function findMotosDispo(string $date): array {
+        // Accepte 'YYYY-MM-DD', 'YYYY-MM-DD HH:MM' ou 'YYYY-MM-DDTHH:MM'
+        $date = str_replace('T', ' ', trim($date));
+    
+        if (strlen($date) === 10) {            // date seule : toute la journée
+            $debut = $date . ' 00:00:00';
+            $fin   = $date . ' 23:59:59';
+        } else {                               // date + heure : un instant précis
+            $debut = $fin = (strlen($date) === 16 ? $date . ':00' : $date);
+        }
+    
+        $sql = "SELECT m.*
+                FROM moto m
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM panne p
+                    WHERE p.moto_id = m.id
+                      AND p.date_debut <= :fin1
+                      AND (p.date_fin IS NULL OR p.date_fin >= :debut1)
+                )
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM tournee t
+                    JOIN affectation a ON a.id = t.affectation_id
+                    WHERE a.moto_id = m.id
+                      AND t.date_debut <= :fin2
+                      AND t.date_fin   >= :debut2
+                )
+                ORDER BY m.id";
+        $st = $this->db->prepare($sql);
+        $st->execute([
+            ':debut1' => $debut, ':fin1' => $fin,
+            ':debut2' => $debut, ':fin2' => $fin,
+        ]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function tauxPanne() :array {
+
+        $sql = " WITH RECURSIVE mois AS (
+                    SELECT CAST(DATE_FORMAT(MIN(date_debut), '%Y-%m-01') AS DATETIME) AS debut_mois
+                    FROM panne
+                    UNION ALL
+                    SELECT debut_mois + INTERVAL 1 MONTH
+                    FROM mois
+                    WHERE debut_mois + INTERVAL 1 MONTH <= (SELECT COALESCE(MAX(date_fin), NOW()) FROM panne)
+                )
+                SELECT
+                    DATE_FORMAT(mo.debut_mois, '%Y-%m') AS mois,
+                    m.immatriculation,
+                    ROUND(
+                        COALESCE(SUM(GREATEST(0, TIMESTAMPDIFF(SECOND,
+                            GREATEST(p.date_debut, mo.debut_mois),
+                            LEAST(COALESCE(p.date_fin, NOW()), mo.debut_mois + INTERVAL 1 MONTH)
+                        ))), 0) / 86400 / 25 * 100
+                    , 2) AS taux_panne_pct
+                FROM mois mo
+                CROSS JOIN moto m
+                LEFT JOIN panne p
+                       ON p.moto_id = m.id
+                      AND p.date_debut < mo.debut_mois + INTERVAL 1 MONTH
+                      AND COALESCE(p.date_fin, NOW()) > mo.debut_mois
+                GROUP BY mo.debut_mois, m.id, m.immatriculation
+                ORDER BY mo.debut_mois, m.id";
+
+        return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     // public function findAll(): array
     // {
     //     return $this->db->query('SELECT * FROM etudiant ORDER BY nom')->fetchAll();
@@ -40,11 +108,11 @@ class LivraisonModel
     //     return $st->fetch() ?: null;
     // }
 
-    // public function insert(array $data): void
-    // {
-    //     $st = $this->db->prepare('INSERT INTO etudiant (nom, prenom, email, promo) VALUES (?,?,?, ?)');
-    //     $st->execute([$data['nom'], $data['prenom'], $data['email'], $data['promo']]);
-    // }
+    public function insertPanne(array $data): void
+    {
+        $st = $this->db->prepare('INSERT INTO panne (moto_id, date_debut, date_fin) VALUES (?,?,?)');
+        $st->execute([$data['moto_id'], $data['date_debut'], $data['date_fin']]);
+    }
 
     // public function update(int $id, array $data): void
     // {
