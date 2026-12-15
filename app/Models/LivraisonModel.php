@@ -191,4 +191,22 @@ public function salairesJournaliers(?string $date = null): array
     unset($r);
     return $rows;
 }
+
+public function findJournalier($date)
+{
+    $sql = 'SELECT m.immatriculation, l.nom AS livreur,
+                   COUNT(t.id) AS nb_tournees,
+                   COALESCE(SUM(t.recette), 0) AS recette,
+                   COALESCE(SUM(t.carburant), 0) AS carburant
+            FROM affectation a
+            JOIN moto m ON m.id = a.moto_id
+            JOIN livreur l ON l.id = a.livreur_id
+            LEFT JOIN tournee t ON t.affectation_id = a.id
+            WHERE a.date_jour = ?
+            GROUP BY a.id, m.id, m.immatriculation, l.nom
+            ORDER BY m.id';
+    $st = $this->db->prepare($sql);
+    $st->execute([$date]);
+    return $st->fetchAll(PDO::FETCH_ASSOC);
+}
 }

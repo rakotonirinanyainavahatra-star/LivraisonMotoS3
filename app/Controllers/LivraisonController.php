@@ -139,4 +139,11 @@ class LivraisonController
     //     $model->delete((int) $id);
     //     Flight::redirect('/');
     // }
+
+    public function showJournalier() {
+        $date = (string) (Flight::request()->query->date ?? '');
+        $model = new LivraisonModel(Flight::db());
+        $liste = $date === '' ? [] : $model->findJournalier($date);
+        Flight::render('journalier', ['liste' => $liste, 'date' => $date]);
+    }
 }
