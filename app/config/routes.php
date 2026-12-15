@@ -25,3 +25,8 @@ Flight::route('GET /',  [LivraisonController::class, 'form']);
 Flight::route('POST /', [LivraisonController::class, 'add']);
 
 Flight::route('GET /list',  [LivraisonController::class, 'showMotos']);
+
+Flight::route('GET /panne',  [LivraisonController::class, 'formPanne']);
+Flight::route('POST /panne',  [LivraisonController::class, 'ajoutPanne']);
+
+Flight::route('POST /dispo',  [LivraisonController::class, 'motoDispo']);

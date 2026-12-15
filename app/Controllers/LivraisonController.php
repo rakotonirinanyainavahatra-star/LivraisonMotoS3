@@ -44,6 +44,15 @@ class LivraisonController
             'livreurs' => $model->findAllLivreur(),
             'zones'    => $model->findAllZone(),
             'depots'   => $model->findAllDepot(),
+            'taux'     => $model->tauxPanne()
+        ]);
+    }
+
+    public function formPanne() {
+        $model = new LivraisonModel(Flight::db());
+    
+        Flight::render('formPanne', [
+            'motos'    => $model->findAllMoto(),
         ]);
     }
 
@@ -52,6 +61,37 @@ class LivraisonController
         $motos = $model->findAllMoto();
 
         Flight::render('list', ['motos' => $motos]);
+    }
+
+    public function ajoutPanne() {
+        $data = Flight::request()->data;
+        $model = new LivraisonModel(Flight::db());
+    
+        $debut = str_replace('T', ' ', (string) $data->debut) . ':00';
+        $fin   = trim((string) $data->fin) === ''
+            ? null
+            : str_replace('T', ' ', (string) $data->fin) . ':00';
+    
+        $model->insertPanne([
+            'moto_id'    => (int) $data->moto_id,
+            'date_debut' => $debut,
+            'date_fin'   => $fin,
+        ]);
+        Flight::redirect('/panne');
+    }
+
+    public function motoDispo() {
+        $req = Flight::request();
+        $date = (string) ($req->query->date ?? $req->data->date ?? '');
+        $model = new LivraisonModel(Flight::db());
+    
+        $dispo = $date === '' ? [] : $model->findMotosDispo($date);
+    
+        Flight::render('formPanne', [
+            'motos' => $model->findAllMoto(),
+            'dispo' => $dispo,
+            'date'  => $date,
+        ]);
     }
 
     // public function add(): void

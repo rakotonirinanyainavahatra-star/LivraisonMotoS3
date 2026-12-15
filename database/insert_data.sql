@@ -138,3 +138,29 @@ INSERT INTO panne (moto_id, date_debut, date_fin) VALUES
 (3, '2026-11-29 08:00:00', '2026-12-02 17:00:00'),  -- à cheval sur novembre et décembre
 (1, '2026-12-05 10:00:00', '2026-12-06 18:00:00');
  
+
+ WITH RECURSIVE mois AS (
+    SELECT CAST(DATE_FORMAT(MIN(date_debut), '%Y-%m-01') AS DATETIME) AS debut_mois
+    FROM panne
+    UNION ALL
+    SELECT debut_mois + INTERVAL 1 MONTH
+    FROM mois
+    WHERE debut_mois + INTERVAL 1 MONTH <= (SELECT COALESCE(MAX(date_fin), NOW()) FROM panne)
+)
+SELECT
+    DATE_FORMAT(mo.debut_mois, '%Y-%m') AS mois,
+    m.immatriculation,
+    ROUND(
+        COALESCE(SUM(GREATEST(0, TIMESTAMPDIFF(SECOND,
+            GREATEST(p.date_debut, mo.debut_mois),
+            LEAST(COALESCE(p.date_fin, NOW()), mo.debut_mois + INTERVAL 1 MONTH)
+        ))), 0) / 86400 / 25 * 100
+    , 2) AS taux_panne_pct
+FROM mois mo
+CROSS JOIN moto m
+LEFT JOIN panne p
+       ON p.moto_id = m.id
+      AND p.date_debut < mo.debut_mois + INTERVAL 1 MONTH
+      AND COALESCE(p.date_fin, NOW()) > mo.debut_mois
+GROUP BY mo.debut_mois, m.id, m.immatriculation
+ORDER BY mo.debut_mois, m.id;
