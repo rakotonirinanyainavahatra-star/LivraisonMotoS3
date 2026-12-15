@@ -17,7 +17,13 @@
         <tr>
           <td><?= (int) $m['id'] ?></td>
           <td><?= htmlspecialchars($m['immatriculation']) ?></td>
-          <td><?= number_format((float) $m['versement_minimum'], 0, ',', ' ') ?></td>
+          <td>
+            <form method="post" action="/motos/<?= (int) $m['id'] ?>/minimum" style="margin:0">
+              <input type="number" name="versement_minimum" min="0" step="any" required
+                     value="<?= htmlspecialchars((string) $m['versement_minimum']) ?>">
+              <button type="submit">Enregistrer</button>
+            </form>
+          </td>
         </tr>
       <?php endforeach; ?>
     </tbody>

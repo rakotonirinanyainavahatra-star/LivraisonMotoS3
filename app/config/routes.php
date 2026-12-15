@@ -1,6 +1,7 @@
 <?php
 // use App\Controllers\AuthController;
 use App\Controllers\LivraisonController;
+use App\Controllers\SalaireController;
 // use App\Middlewares\AuthMiddleware;
 
 // // Publiques
@@ -25,3 +26,7 @@ Flight::route('GET /',  [LivraisonController::class, 'form']);
 Flight::route('POST /', [LivraisonController::class, 'add']);
 
 Flight::route('GET /list',  [LivraisonController::class, 'showMotos']);
+Flight::route('POST /motos/@id:[0-9]+/minimum', [SalaireController::class, 'updateMinimum']);
+Flight::route('GET /taux',  [SalaireController::class, 'showTaux']);
+Flight::route('POST /taux', [SalaireController::class, 'saveTaux']);
+Flight::route('GET /salaires', [SalaireController::class, 'showSalaires']);
