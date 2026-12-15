@@ -91,6 +91,7 @@ class LivraisonController
             'motos' => $model->findAllMoto(),
             'dispo' => $dispo,
             'date'  => $date,
+            'taux'  => $model->tauxPanne(),
         ]);
     }
 
